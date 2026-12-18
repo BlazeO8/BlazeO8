@@ -13,35 +13,37 @@ const username = usernameArg || process.env.GH_USERNAME || "octocat";
 const outPath = outPathArg || "dist/f1-track-dark.svg";
 const theme = themeArg || "dark";
 
-const CELL = 10;
-const GAP = 3;
+const CELL = 11;
+const GAP = 4;
 const STEP = CELL + GAP;
-const MARGIN_LEFT = 24;
-const MARGIN_TOP = 46;
-const MARGIN_RIGHT = 24;
-const MARGIN_BOTTOM = 30; // room for the lap-progress bar
+const MARGIN_LEFT = 42;
+const MARGIN_TOP = 52;
+const MARGIN_RIGHT = 30;
+const MARGIN_BOTTOM = 26;
 const ROWS = 7;
 const LAP_SECONDS = 22;
 const BAR_HEIGHT = 7;
-const BAR_GAP = 14; // gap between grid bottom and progress bar
+const BAR_GAP = 17;
 
 const PALETTES = {
   dark: {
     bg: "#080c16",
     grid: "#111a2b",
-    levels: ["#111a2b", "#12345a", "#1656a1", "#2e7be6", "#63e6ff"],
+    levels: ["#111a2b", "#173d73", "#2454a6", "#653ee8", "#ff42c6"],
     halo: "#0c1220",
     text: "#a9bad4",
     accent: "#63e6ff",
+    car: "#ff42c6",
     track: "#20314d",
   },
   light: {
     bg: "#f5f7ff",
     grid: "#e5e9f5",
-    levels: ["#e5e9f5", "#c5d2ff", "#98aaff", "#7185f3", "#5148d8"],
+    levels: ["#e5e9f5", "#c5d2ff", "#98aaff", "#7185f3", "#d82eb4"],
     halo: "#dce2f2",
     text: "#414c68",
     accent: "#5148d8",
+    car: "#d82eb4",
     track: "#c8d0e5",
   },
 };
@@ -146,13 +148,17 @@ function mockContributions() {
   }
 
   const weeks = [];
+  const firstDay = new Date(Date.UTC(2024, 11, 29));
   for (let w = 0; w < totalWeeks; w++) {
     const days = [];
     for (let d = 0; d < 7; d++) {
       const key = `${w}-${d}`;
       // Sentinel -1 marks a halo cell; handled specially in levelFor/render.
       const count = lit.has(key) ? 8 : halo.has(key) ? -1 : 0;
-      days.push({ contributionCount: count, weekday: d });
+      const date = new Date(firstDay.getTime() + (w * 7 + d) * 86400000)
+        .toISOString()
+        .slice(0, 10);
+      days.push({ contributionCount: count, weekday: d, date });
     }
     weeks.push({ contributionDays: days });
   }
@@ -171,7 +177,29 @@ function levelFor(count) {
 function buildGrid(weeks) {
   const cols = weeks.length;
   const cells = [];
+  const months = [];
+  const monthNames = [
+    "JAN",
+    "FEB",
+    "MAR",
+    "APR",
+    "MAY",
+    "JUN",
+    "JUL",
+    "AUG",
+    "SEP",
+    "OCT",
+    "NOV",
+    "DEC",
+  ];
   weeks.forEach((week, col) => {
+    const firstOfMonth = week.contributionDays.find((day) =>
+      day.date?.endsWith("-01")
+    );
+    if (firstOfMonth) {
+      const month = Number(firstOfMonth.date.slice(5, 7)) - 1;
+      months.push({ col, label: monthNames[month] });
+    }
     week.contributionDays.forEach((day) => {
       const row = day.weekday;
       cells.push({
@@ -181,7 +209,7 @@ function buildGrid(weeks) {
       });
     });
   });
-  return { cols, cells };
+  return { cols, cells, months };
 }
 
 function cellX(col) {
@@ -215,8 +243,8 @@ function buildTrackPath(cols) {
   const returnRoute = [
     [width - MARGIN_RIGHT, points.at(-1)[1]],
     [width - MARGIN_RIGHT, height - 12],
-    [MARGIN_LEFT, height - 12],
-    [MARGIN_LEFT, points[0][1]],
+    [MARGIN_LEFT / 2, height - 12],
+    [MARGIN_LEFT / 2, points[0][1]],
     points[0],
   ];
   for (let i = 1; i < returnRoute.length; i++) {
@@ -313,7 +341,7 @@ function carSprite(fill = "#E10600", cockpit = "#080c16", motion = "") {
     </g>`;
 }
 
-function buildSVG({ cols, cells }, palette) {
+function buildSVG({ cols, cells, months }, palette) {
   const gridWidth = cols * STEP - GAP;
   const width = MARGIN_LEFT + cols * STEP + MARGIN_RIGHT;
   const height = MARGIN_TOP + ROWS * STEP + BAR_GAP + BAR_HEIGHT + MARGIN_BOTTOM;
@@ -355,6 +383,12 @@ function buildSVG({ cols, cells }, palette) {
     .join("");
 
   const barY = MARGIN_TOP + ROWS * STEP + BAR_GAP;
+  const monthLabels = months
+    .map(
+      ({ col, label }) =>
+        `<text x="${cellX(col)}" y="${MARGIN_TOP - 10}" font-family="'Courier New', monospace" font-size="8" fill="${palette.text}" letter-spacing="0.5">${label}</text>`
+    )
+    .join("");
 
   const { keyTimes: motionKeyTimes, keyPoints } = motionTiming;
   const carMotion = `<animateMotion dur="${LAP_SECONDS}s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyTimes="${motionKeyTimes}" keyPoints="${keyPoints}" path="${trackD}"/>`;
@@ -374,8 +408,10 @@ function buildSVG({ cols, cells }, palette) {
   <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="10" fill="${palette.bg}" stroke="${palette.track}" stroke-opacity="0.75"/>
 
   <text x="${MARGIN_LEFT}" y="22" font-family="'Courier New', monospace" font-size="13" font-weight="700" fill="${palette.accent}" letter-spacing="1.5">PLAYER // XP MATRIX</text>
-  <text x="${width - MARGIN_RIGHT}" y="22" text-anchor="end" font-family="'Courier New', monospace" font-size="10" fill="${palette.text}" letter-spacing="0.8">LIVE FEED / ${LAP_SECONDS}s LOOP</text>
+  <text x="${width - MARGIN_RIGHT}" y="22" text-anchor="end" font-family="'Courier New', monospace" font-size="10" fill="${palette.text}" letter-spacing="0.8">LAST 12 MONTHS / DAILY XP</text>
   <path d="M${MARGIN_LEFT} 30H${width - MARGIN_RIGHT}" stroke="${palette.track}" stroke-width="1"/>
+
+  ${monthLabels}
 
   <path d="${trackD}" fill="none" stroke="${palette.track}" stroke-width="1" stroke-dasharray="2 4" opacity="0.55"/>
 
@@ -385,7 +421,7 @@ function buildSVG({ cols, cells }, palette) {
   <!-- dust trail -->
   ${particles}
 
-  ${carSprite(palette.accent, palette.bg, carMotion)}
+  ${carSprite(palette.car, palette.bg, carMotion)}
 
   <text x="${MARGIN_LEFT}" y="${barY - 5}" font-family="'Courier New', monospace" font-size="8" fill="${palette.text}" letter-spacing="1">LAP PROGRESS</text>
   <text x="${width - MARGIN_RIGHT - 110}" y="${barY - 5}" font-family="'Courier New', monospace" font-size="8" fill="${palette.text}">LESS</text>

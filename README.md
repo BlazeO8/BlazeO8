@@ -1,38 +1,19 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=26&duration=2500&pause=800&color=63E6FF&center=true&vCenter=true&width=700&lines=SYSTEM+BOOT...+OK;LOADING+BLAZE_O8.EXE;GAME+DEV+%7C+AI+ARCHITECT;REALITY+IS+JUST+ANOTHER+ENGINE" alt="Typing SVG" />
-
-<br>
-
-![Profile banner](https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=BLAZE_O8&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=building%20worlds%20one%20commit%20at%20a%20time&descAlignY=58&descSize=18)
+<img src="./dist/player-hud.svg" alt="BlazeO8 player profile: game developer and AI architect" width="920">
 
 </div>
 
 <div align="center">
 
-`[ SYSTEM ]` I don't just build software — I build **worlds you can walk into**
-and **agents that talk back**. Somewhere between game dev and mad scientist,
-running on caffeine and questionable sleep schedules.
-
-<img src="https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif" width="400">
+**I build worlds you can walk into and agents that talk back.**<br>
+Part game dev, part mad scientist. Always shipping the next experiment.
 
 </div>
 
 <br>
 
-## `>_` PLAYER PROFILE
-
-```diff
-+ class      : Game Developer × AI Architect
-+ spawn      : Delhi, India
-+ active_quest : building things that shouldn't exist yet
-! loadout    : JavaScript, Python, Canvas API
-! status     : online, caffeinated, shipping
-```
-
-<br>
-
-## `>_` ACTIVE QUESTS
+## `>_` MISSION LOG // ACTIVE BUILDS
 
 <table>
 <tr>
@@ -83,24 +64,24 @@ running on caffeine and questionable sleep schedules.
 
 <br>
 
-## `>_` EQUIPPED TECH
+## `>_` EQUIPPED TECH // LOADOUT
 
 <div align="center">
 
-![JavaScript](https://img.shields.io/badge/JavaScript-000000?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
-![Python](https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=3776AB)
-![HTML5](https://img.shields.io/badge/HTML5-000000?style=for-the-badge&logo=html5&logoColor=E34F26)
-![CSS3](https://img.shields.io/badge/CSS3-000000?style=for-the-badge&logo=css3&logoColor=1572B6)
-![Canvas](https://img.shields.io/badge/Canvas%20API-000000?style=for-the-badge&logo=html5&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-000000?style=for-the-badge&logo=node.js&logoColor=339933)
-![Jupyter](https://img.shields.io/badge/Jupyter-000000?style=for-the-badge&logo=jupyter&logoColor=F37626)
-![Git](https://img.shields.io/badge/Git-000000?style=for-the-badge&logo=git&logoColor=F05032)
+![JavaScript](https://img.shields.io/badge/JavaScript-111827?style=for-the-badge&logo=javascript&logoColor=63E6FF)
+![Python](https://img.shields.io/badge/Python-111827?style=for-the-badge&logo=python&logoColor=63E6FF)
+![HTML5](https://img.shields.io/badge/HTML5-111827?style=for-the-badge&logo=html5&logoColor=FF42C6)
+![CSS3](https://img.shields.io/badge/CSS3-111827?style=for-the-badge&logo=css3&logoColor=7185F3)
+![Canvas](https://img.shields.io/badge/Canvas%20API-111827?style=for-the-badge&logo=html5&logoColor=63E6FF)
+![Node.js](https://img.shields.io/badge/Node.js-111827?style=for-the-badge&logo=node.js&logoColor=63E6FF)
+![Jupyter](https://img.shields.io/badge/Jupyter-111827?style=for-the-badge&logo=jupyter&logoColor=FF42C6)
+![Git](https://img.shields.io/badge/Git-111827?style=for-the-badge&logo=git&logoColor=7185F3)
 
 </div>
 
 <br>
 
-## `>_` RUN STATS
+## `>_` PLAYER STATS // RUN HISTORY
 
 <div align="center">
 
@@ -110,7 +91,7 @@ running on caffeine and questionable sleep schedules.
 
 <br>
 
-## `>_` COMMS
+## `>_` UPLINK // COMMS
 
 <div align="center">
 
@@ -134,7 +115,7 @@ running on caffeine and questionable sleep schedules.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./dist/f1-track-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./dist/f1-track-light.svg">
-  <img alt="F1 car racing across contribution graph" src="./dist/f1-track-dark.svg">
+  <img alt="Contribution XP matrix with an animated car looping around the calendar" src="./dist/f1-track-dark.svg">
 </picture>
 
 </div>
