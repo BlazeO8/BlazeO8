@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=26&duration=2500&pause=800&color=F72585&center=true&vCenter=true&width=700&lines=SYSTEM+BOOT...+OK;LOADING+BLAZE_O8.EXE;GAME+DEV+%7C+AI+ARCHITECT;REALITY+IS+JUST+ANOTHER+ENGINE" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=26&duration=2500&pause=800&color=63E6FF&center=true&vCenter=true&width=700&lines=SYSTEM+BOOT...+OK;LOADING+BLAZE_O8.EXE;GAME+DEV+%7C+AI+ARCHITECT;REALITY+IS+JUST+ANOTHER+ENGINE" alt="Typing SVG" />
 
 <br>
 
@@ -20,19 +20,19 @@ running on caffeine and questionable sleep schedules.
 
 <br>
 
-## `>_` BOOT SEQUENCE
+## `>_` PLAYER PROFILE
 
 ```diff
-+ class        : Game Developer × AI Architect
-+ location     : Delhi, India
-+ current_arc  : building things that shouldn't exist yet
-! weapon_of_choice : JavaScript, Python, Canvas API
-! status       : online, caffeinated, shipping
++ class      : Game Developer × AI Architect
++ spawn      : Delhi, India
++ active_quest : building things that shouldn't exist yet
+! loadout    : JavaScript, Python, Canvas API
+! status     : online, caffeinated, shipping
 ```
 
 <br>
 
-## `>_` WORLD BUILDS
+## `>_` ACTIVE QUESTS
 
 <table>
 <tr>
@@ -83,7 +83,7 @@ running on caffeine and questionable sleep schedules.
 
 <br>
 
-## `>_` LOADOUT
+## `>_` EQUIPPED TECH
 
 <div align="center">
 
@@ -100,24 +100,24 @@ running on caffeine and questionable sleep schedules.
 
 <br>
 
-## `>_` LIVE TELEMETRY
+## `>_` RUN STATS
 
 <div align="center">
 
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=BlazeO8&theme=tokyonight&hide_border=true&background=0D0D0D&ring=F72585&fire=4CC9F0&currStreakLabel=e6e6e6" width="60%" />
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=BlazeO8&theme=tokyonight&hide_border=true&background=080C16&ring=63E6FF&fire=7185F3&currStreakLabel=e6e6e6" width="60%" />
 
 </div>
 
 <br>
 
-## `>_` CONNECT
+## `>_` COMMS
 
 <div align="center">
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=F72585)](https://blazeo8.github.io/websitetoportfolio/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=4CC9F0)](https://www.linkedin.com/in/kartik-jindal-xos53709)
-[![Instagram](https://img.shields.io/badge/Instagram-000000?style=for-the-badge&logo=instagram&logoColor=F72585)](https://www.instagram.com/hehe_kartik_8/)
-[![Email](https://img.shields.io/badge/Email-000000?style=for-the-badge&logo=gmail&logoColor=4CC9F0)](mailto:kartikjindals08@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=63E6FF)](https://blazeo8.github.io/websitetoportfolio/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=7185F3)](https://www.linkedin.com/in/kartik-jindal-xos53709)
+[![Instagram](https://img.shields.io/badge/Instagram-000000?style=for-the-badge&logo=instagram&logoColor=63E6FF)](https://www.instagram.com/hehe_kartik_8/)
+[![Email](https://img.shields.io/badge/Email-000000?style=for-the-badge&logo=gmail&logoColor=7185F3)](mailto:kartikjindals08@gmail.com)
 
 </div>
 
@@ -127,7 +127,7 @@ running on caffeine and questionable sleep schedules.
 > connection established. thanks for stopping by.
 ```
 
-![Profile Views](https://komarev.com/ghpvc/?username=BlazeO8&color=F72585&style=for-the-badge&label=VISITORS)
+![Profile Views](https://komarev.com/ghpvc/?username=BlazeO8&color=63E6FF&style=for-the-badge&label=VISITORS)
 
 <br>
 

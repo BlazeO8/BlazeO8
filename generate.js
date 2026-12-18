@@ -27,22 +27,22 @@ const BAR_GAP = 14; // gap between grid bottom and progress bar
 
 const PALETTES = {
   dark: {
-    bg: "#0d1117",
-    grid: "#161b22",
-    levels: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
-    halo: "#060708",
-    text: "#c9d1d9",
-    accent: "#39d353",
-    track: "#30363d",
+    bg: "#080c16",
+    grid: "#111a2b",
+    levels: ["#111a2b", "#12345a", "#1656a1", "#2e7be6", "#63e6ff"],
+    halo: "#0c1220",
+    text: "#a9bad4",
+    accent: "#63e6ff",
+    track: "#20314d",
   },
   light: {
-    bg: "#ffffff",
-    grid: "#ebedf0",
-    levels: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
-    halo: "#d8dbdf",
-    text: "#24292f",
-    accent: "#216e39",
-    track: "#d0d7de",
+    bg: "#f5f7ff",
+    grid: "#e5e9f5",
+    levels: ["#e5e9f5", "#c5d2ff", "#98aaff", "#7185f3", "#5148d8"],
+    halo: "#dce2f2",
+    text: "#414c68",
+    accent: "#5148d8",
+    track: "#c8d0e5",
   },
 };
 
@@ -208,21 +208,48 @@ function buildTrackPath(cols) {
       points.push([cellX(col) + CELL / 2, cellY(row) + CELL / 2]);
     }
   }
+
+  const width = MARGIN_LEFT + cols * STEP + MARGIN_RIGHT;
+  const height =
+    MARGIN_TOP + ROWS * STEP + BAR_GAP + BAR_HEIGHT + MARGIN_BOTTOM;
+  const returnRoute = [
+    [width - MARGIN_RIGHT, points.at(-1)[1]],
+    [width - MARGIN_RIGHT, height - 12],
+    [MARGIN_LEFT, height - 12],
+    [MARGIN_LEFT, points[0][1]],
+    points[0],
+  ];
+  for (let i = 1; i < returnRoute.length; i++) {
+    const from = returnRoute[i - 1];
+    const to = returnRoute[i];
+    const steps = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / STEP);
+    for (let step = 1; step <= steps; step++) {
+      const progress = step / steps;
+      points.push([
+        from[0] + (to[0] - from[0]) * progress,
+        from[1] + (to[1] - from[1]) * progress,
+      ]);
+    }
+  }
   return { points, indexByCell };
 }
 
 // Clamp + dedupe keyTimes so SMIL never receives a non-increasing sequence.
 function safeKeyTimes(times) {
   const out = [];
-  let prev = -1;
-  for (let t of times) {
-    t = Math.min(1, Math.max(0, t));
-    if (t <= prev) t = Math.min(1, prev + 0.0005);
-    out.push(t);
-    prev = t;
+  for (let i = 0; i < times.length; i++) {
+    if (i === 0) {
+      out.push(0);
+      continue;
+    }
+    if (i === times.length - 1) {
+      out.push(1);
+      continue;
+    }
+    const min = out[i - 1] + 0.0005;
+    const max = 1 - 0.0005 * (times.length - 1 - i);
+    out.push(Math.min(max, Math.max(min, times[i])));
   }
-  // Force the last keyTime to exactly 1 (SMIL requirement).
-  out[out.length - 1] = 1;
   return out;
 }
 
@@ -260,7 +287,7 @@ function pointsToPathD(points) {
     .join(" ");
 }
 
-function carSprite(fill = "#E10600") {
+function carSprite(fill = "#E10600", cockpit = "#080c16", motion = "") {
   // Simple top-down F1 car silhouette, nose pointing along +x so that
   // rotate="auto" on animateMotion aligns it with the direction of travel.
   return `
@@ -272,7 +299,7 @@ function carSprite(fill = "#E10600") {
       <!-- body -->
       <rect x="-14" y="-5.5" width="24" height="11" rx="4" fill="${fill}"/>
       <!-- cockpit / halo -->
-      <ellipse cx="-1" cy="0" rx="3.2" ry="2.6" fill="#0d1117"/>
+      <ellipse cx="-1" cy="0" rx="3.2" ry="2.6" fill="${cockpit}"/>
       <!-- front wing -->
       <rect x="-18" y="-8" width="4" height="16" rx="1" fill="#1a1a1a"/>
       <!-- nose -->
@@ -282,6 +309,7 @@ function carSprite(fill = "#E10600") {
       <rect x="-9" y="5" width="5" height="4" rx="1.5" fill="#111"/>
       <rect x="6" y="-9" width="5" height="4" rx="1.5" fill="#111"/>
       <rect x="6" y="5" width="5" height="4" rx="1.5" fill="#111"/>
+      ${motion}
     </g>`;
 }
 
@@ -300,12 +328,12 @@ function buildSVG({ cols, cells }, palette) {
   const cellRects = cells
     .map((c) => {
       const idx = indexByCell.get(`${c.col}-${c.row}`) ?? 0;
-      const frac = totalPoints > 1 ? idx / (totalPoints - 1) : 0;
+      const frac = totalPoints > 1 ? idx / totalPoints : 0;
       const keyTimes = safeKeyTimes([0, frac, frac + 0.015, 1]).join(";");
       const fill = c.level === "halo" ? palette.halo : palette.levels[c.level];
       return `<rect x="${cellX(c.col).toFixed(1)}" y="${cellY(c.row).toFixed(
         1
-      )}" width="${CELL}" height="${CELL}" rx="2" fill="${fill}">
+      )}" width="${CELL}" height="${CELL}" rx="2" fill="${fill}" stroke="${palette.bg}" stroke-width="0.6">
         <animate attributeName="opacity" keyTimes="${keyTimes}" values="1;1;0.18;1" dur="${LAP_SECONDS}s" repeatCount="indefinite"/>
       </rect>`;
     })
@@ -328,7 +356,11 @@ function buildSVG({ cols, cells }, palette) {
 
   const barY = MARGIN_TOP + ROWS * STEP + BAR_GAP;
 
+  const { keyTimes: motionKeyTimes, keyPoints } = motionTiming;
+  const carMotion = `<animateMotion dur="${LAP_SECONDS}s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyTimes="${motionKeyTimes}" keyPoints="${keyPoints}" path="${trackD}"/>`;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
+  <title>Contribution XP matrix - animated lap around your GitHub activity</title>
   <defs>
     <filter id="carGlow" x="-100%" y="-100%" width="300%" height="300%">
       <feGaussianBlur stdDeviation="3.2" result="blur"/>
@@ -339,48 +371,44 @@ function buildSVG({ cols, cells }, palette) {
     </filter>
   </defs>
 
-  <rect x="0" y="0" width="${width}" height="${height}" rx="10" fill="${palette.bg}"/>
+  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="10" fill="${palette.bg}" stroke="${palette.track}" stroke-opacity="0.75"/>
 
-  <text x="${MARGIN_LEFT}" y="22" font-family="'Courier New', monospace" font-size="13" font-weight="700" fill="${palette.accent}" letter-spacing="1.5">CONTRIBUTION CIRCUIT</text>
-  <text x="${width - MARGIN_RIGHT}" y="22" text-anchor="end" font-family="'Courier New', monospace" font-size="10" fill="${palette.text}" opacity="0.6">LAP ${LAP_SECONDS}s</text>
+  <text x="${MARGIN_LEFT}" y="22" font-family="'Courier New', monospace" font-size="13" font-weight="700" fill="${palette.accent}" letter-spacing="1.5">PLAYER // XP MATRIX</text>
+  <text x="${width - MARGIN_RIGHT}" y="22" text-anchor="end" font-family="'Courier New', monospace" font-size="10" fill="${palette.text}" letter-spacing="0.8">LIVE FEED / ${LAP_SECONDS}s LOOP</text>
+  <path d="M${MARGIN_LEFT} 30H${width - MARGIN_RIGHT}" stroke="${palette.track}" stroke-width="1"/>
 
-  <!-- faint racing line under the grid -->
-  <path d="${trackD}" fill="none" stroke="${palette.track}" stroke-width="1" stroke-dasharray="1 3" opacity="0.5"/>
+  <path d="${trackD}" fill="none" stroke="${palette.track}" stroke-width="1" stroke-dasharray="2 4" opacity="0.55"/>
 
-  <!-- contribution grid (each cell dims as the car consumes it, then recharges) -->
+  <!-- Activity tiles pulse as the car passes, then recharge for the next lap. -->
   ${cellRects}
 
   <!-- dust trail -->
   ${particles}
 
-  <!-- the car -->
-  ${carSprite("#E10600")}
+  ${carSprite(palette.accent, palette.bg, carMotion)}
 
-  <!-- lap progress bar -->
+  <text x="${MARGIN_LEFT}" y="${barY - 5}" font-family="'Courier New', monospace" font-size="8" fill="${palette.text}" letter-spacing="1">LAP PROGRESS</text>
+  <text x="${width - MARGIN_RIGHT - 110}" y="${barY - 5}" font-family="'Courier New', monospace" font-size="8" fill="${palette.text}">LESS</text>
+  ${palette.levels
+    .map(
+      (level, i) =>
+        `<rect x="${width - MARGIN_RIGHT - 86 + i * 11}" y="${barY - 12}" width="8" height="8" rx="1.5" fill="${level}" stroke="${palette.bg}" stroke-width="0.5"/>`
+    )
+    .join("")}
+  <text x="${width - MARGIN_RIGHT - 24}" y="${barY - 5}" font-family="'Courier New', monospace" font-size="8" fill="${palette.text}">MORE</text>
   <rect x="${MARGIN_LEFT}" y="${barY}" width="${gridWidth}" height="${BAR_HEIGHT}" rx="${BAR_HEIGHT / 2}" fill="${palette.track}"/>
   <rect x="${MARGIN_LEFT}" y="${barY}" height="${BAR_HEIGHT}" rx="${BAR_HEIGHT / 2}" fill="${palette.accent}" width="0">
-    <animate attributeName="width" values="0;${gridWidth};0" keyTimes="0;0.999;1" dur="${LAP_SECONDS}s" repeatCount="indefinite"/>
+    <animate attributeName="width" values="0;${gridWidth};${gridWidth}" keyTimes="0;0.999;1" dur="${LAP_SECONDS}s" repeatCount="indefinite"/>
   </rect>
 
 </svg>`;
-}
-
-function buildSVGFixed(grid, palette) {
-  const raw = buildSVG(grid, palette);
-  const { points: trackPoints } = buildTrackPath(grid.cols);
-  const trackD = pointsToPathD(trackPoints);
-  const { keyTimes, keyPoints } = buildMotionTiming(trackPoints);
-  return raw.replace(
-    "</g>",
-    `<animateMotion dur="${LAP_SECONDS}s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyTimes="${keyTimes}" keyPoints="${keyPoints}" path="${trackD}"/>\n    </g>`
-  );
 }
 
 async function main() {
   const weeks = await fetchContributions(username);
   const grid = buildGrid(weeks);
   const palette = PALETTES[theme] || PALETTES.dark;
-  const svg = buildSVGFixed(grid, palette);
+  const svg = buildSVG(grid, palette);
 
   const fs = await import("node:fs");
   const path = await import("node:path");
