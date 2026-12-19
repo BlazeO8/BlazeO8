@@ -1129,6 +1129,9 @@
       <rect x="700.0" y="111.0" width="10" height="10" rx="2" fill="#98aaff" stroke="#f5f7ff" stroke-width="0.6">
         <animate attributeName="opacity" keyTimes="0;0.8405466970387244;0.8555466970387244;1" values="1;1;0.18;1" dur="22s" repeatCount="indefinite"/>
       </rect>
+      <rect x="700.0" y="124.0" width="10" height="10" rx="2" fill="#e5e9f5" stroke="#f5f7ff" stroke-width="0.6">
+        <animate attributeName="opacity" keyTimes="0;0.8428246013667426;0.8578246013667427;1" values="1;1;0.18;1" dur="22s" repeatCount="indefinite"/>
+      </rect>
 
   <!-- dust trail -->
   
